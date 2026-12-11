@@ -1711,8 +1711,11 @@ html[lang='en'] .hero__title {
     padding: 0.5rem 0.75rem;
   }
 
+  /* 값 칸은 최소 폭만 정하고 글자 길이만큼 늘어나게 — 영어 값('2 layers' 등)이 두 줄로 꺾이지 않도록 */
   .prj__metrics-value {
-    flex: 0 0 3.6rem;
+    flex: 0 0 auto;
+    min-width: 3.6rem;
+    white-space: nowrap;
   }
 }
 

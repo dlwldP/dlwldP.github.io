@@ -2,28 +2,28 @@
 
 - name: Healthcare
   icon: fas fa-notes-medical
-  basis: [Government R&D medical platform (internship)]
+  basis: [Gov. R&D medical platform (intern)]
 
 - name: Finance · Insurance
   icon: fas fa-shield-heart
-  basis: [Financial solutions specialist (role), Insurance Claim Appeal Demo]
+  basis: [Insurance role, Claim Appeal Demo]
 
 - name: Securities
   icon: fas fa-chart-line
   basis: [stock-monitor]
 
-- name: Public procurement
+- name: Procurement
   icon: fas fa-landmark
   basis: [RFP Match]
 
-- name: ERP · Internal infrastructure
+- name: ERP · IT operations
   icon: fas fa-industry
-  basis: [CANIAS ERP development · VDI operations (current role)]
+  basis: [CANIAS ERP · VDI (current)]
 
 - name: Cloud cost
   icon: fas fa-cloud
-  basis: [Awscal, Multi-cloud Quote Automation]
+  basis: [Awscal, Multi-cloud Quotes]
 
-- name: Real estate · Housing
+- name: Real estate
   icon: fas fa-house
   basis: [BangCheck]

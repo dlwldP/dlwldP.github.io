@@ -5,14 +5,12 @@
 
 - name: Which AI (which-ai)
   rank: 3
-  subtitle: AI tools by use case (for everyone · for developers)
+  subtitle: AI tool catalog by use case
   period: Oct – Nov 2026
   type: personal
   featured: true
   summary: >-
-    A site that collects as many AI tools as possible for each task — images, video, translation and more —
-    and shows only whether they are free and how to use them. 115 tools for everyone and 178 for developers
-    (including open-source projects and open models), each checked against a sentence on its official page.
+    A catalog of AI tools by task — images, video, translation and more — showing only whether each is free and how to use it. 115 tools for everyone and 178 for developers, each checked against its official page.
   stack: [JavaScript, HTML/CSS, Node.js, GitHub Actions, GitHub Pages]
   links:
     - label: Open service
@@ -66,9 +64,7 @@
   type: personal
   featured: true
   summary: >-
-    Pick "what you want to build" and it compares 2–3 AWS setups with their estimated monthly cost;
-    if you already know the services, add them yourself and get a total. A static site that works without
-    an AWS account or API key, with pricing data refreshed automatically every week.
+    Pick what you want to build and compare 2–3 AWS setups with estimated monthly costs, or add services yourself for a total. A static site with no AWS account or API key needed; prices refresh weekly.
   stack: [JavaScript, HTML/CSS, Python, GitHub Actions, GitHub Pages]
   links:
     - label: Open service
@@ -113,17 +109,15 @@
 
 - name: KubeLens
   rank: 1
-  subtitle: Kubernetes troubleshooting agent you can ask in plain language
+  subtitle: Read-only Kubernetes troubleshooting agent
   period: Oct 2026
   type: personal
   featured: true
   summary: >-
-    Ask "why did this pod die?" and it queries the cluster read-only, then shows likely root causes and next
-    steps, each backed by the actual query results. Write access is blocked in both RBAC and code, and an
-    evaluation harness automatically diagnoses and scores 6 failure scenarios (the real LLM evaluation has not been run yet).
+    Ask "why did this pod die?" and it queries the cluster read-only, returning root causes and next steps backed by real query results. Write access is blocked in RBAC and code, and a 6-scenario evaluation harness is ready (LLM evaluation not yet run).
   highlights:
-    - value: 2 layers
-      label: Write access blocked
+    - value: "2"
+      label: Write-blocking layers
     - value: "6"
       label: Failure scenarios scored
     - value: "8"
@@ -160,9 +154,7 @@
   category: mobile
   featured: true
   summary: >-
-    An iOS app that gathers scattered subscription payments in one place and tells you in advance when and how much
-    will be charged. Every feature works with on-device storage and no login; optionally, Sign in with Apple
-    backs up and syncs data to Supabase.
+    An iOS app that gathers your subscriptions in one place and warns you before each charge. Everything works on-device without login; Sign in with Apple optionally syncs to Supabase.
   stack: [Swift, SwiftUI, SwiftData, WidgetKit, Swift Charts, Supabase]
   links:
     - label: GitHub
@@ -186,15 +178,13 @@
         - Shares data between the app and widgets through SwiftData in an App Group container, refreshing widgets with WidgetCenter on change
 
 - name: RFP Match
-  subtitle: Automated gap analysis of RFP requirements vs. product specs
+  subtitle: Automated RFP-vs-spec gap analysis
   period: Sep 2026
   type: personal
   category: ai
   featured: true
   summary: >-
-    Collects public-sector tender notices through an Open API and checks RFP requirements against security
-    appliance specs, producing a gap analysis table of met · partially met · not met · cannot confirm.
-    It turns the manual line-by-line comparison of each notice against the product catalog into code.
+    Collects public tender notices via Open API and checks RFP requirements against security appliance specs. Produces a gap table — met, partially met, not met or cannot confirm — replacing a manual line-by-line comparison.
   stack: [Java 17, Spring Boot, Spring Data JPA, React, TypeScript, MySQL]
   links:
     - label: GitHub
@@ -223,9 +213,7 @@
   category: cloud
   featured: true
   summary: >-
-    Enter a workload spec (vCPU, memory, storage, region, OS) and it calls the three providers' public pricing APIs
-    to calculate and compare the monthly cost per vendor. Quotes are saved for reuse and can be exported as a PDF
-    quote for proposals.
+    Enter a workload spec (vCPU, memory, storage, region, OS) to compare monthly costs across AWS, Azure and GCP via their public pricing APIs. Quotes are saved and exportable as PDF.
   stack: [Java 17, Spring Boot, Spring Data JPA, React, TypeScript, MySQL, Docker]
   links:
     - label: GitHub
@@ -249,14 +237,12 @@
 
 - name: stock-monitor
   rank: 4
-  subtitle: Watchlist alerts and portfolio dashboard on a brokerage Open API
+  subtitle: Watchlist alerts & portfolio dashboard
   period: Aug 2026
   type: personal
   featured: true
   summary: >-
-    A backend-focused project that integrates the Toss Securities Open API to provide watchlist alerts and a portfolio
-    dashboard in one service. Verified with a real brokerage account, and designed so every feature also works
-    with mock prices when no API key is set.
+    Watchlist alerts and a portfolio dashboard built on the Toss Securities Open API, with a backend focus. Verified with a real account; every feature also runs on mock prices without an API key.
   stack: [Java 21, Spring Boot, Spring Data JPA, React, TypeScript, H2/MySQL]
   links:
     - label: GitHub
@@ -288,15 +274,13 @@
         - Multi-user support and login are not implemented
 
 - name: Deploy-gate
-  subtitle: Claims-based approval gate for infrastructure deployments
+  subtitle: Claims-based infra deployment approval gate
   period: Jul – Aug 2026
   type: personal
   category: cloud
   featured: true
   summary: >-
-    An authorization service called by the CI/CD pipeline right before deployment to decide whether the requester may
-    deploy that infrastructure stack. It answers "may this stack be deployed?", which repository write access alone
-    cannot express, with deterministic rules that match claims against policies.
+    An authorization service the CI/CD pipeline calls right before deployment to check whether the requester may deploy that stack. It decides with deterministic claim–policy rules, beyond what repository write access can express.
   stack: [Spring Boot, Spring Security, JPA, SQLite, React, AWS CDK, GitHub Actions]
   links:
     - label: GitHub
@@ -325,15 +309,13 @@
         - Not deployed yet — verified locally and in CI; the pending-approval list and token issuance APIs are the next step
 
 - name: Insurance Claim Appeal Demo
-  subtitle: LLM-generated grounds for appealing a denied claim
+  subtitle: LLM-drafted appeals for denied claims
   period: Feb 2026
   type: personal
   category: ai
   featured: true
   summary: >-
-    An AI prototype that takes an uploaded insurance claim denial letter and generates the chances of a successful
-    appeal and the counterarguments, grounded in the policy terms. I handled the whole process alone, from defining
-    the problem to planning and development.
+    An AI prototype that reads an insurance claim denial letter and generates the appeal's chances and counterarguments, grounded in the policy terms. I handled everything alone, from problem definition to development.
   stack: [Next.js, TypeScript, Tailwind CSS, Claude API]
   links:
     - label: GitHub
@@ -367,8 +349,7 @@
   type: team
   featured: true
   summary: >-
-    A web service for managing checklist items before signing a rental contract and recording and sharing the condition
-    of a room. As one of four backend developers, I handled authentication/authorization and deployment infrastructure.
+    A web service for pre-lease checklists and for recording and sharing room conditions. As one of four backend developers, I handled authentication/authorization and deployment infrastructure.
   stack: [Spring Boot, Spring Security, JPA, MySQL, AWS EC2]
   links:
     - label: Open service
@@ -397,8 +378,7 @@
   type: team
   featured: true
   summary: >-
-    On a medical platform run as a government R&D project, I implemented the software virtual logging screen and some
-    infrastructure integration features from the finalized specification.
+    On a government R&D medical platform, I implemented the software virtual logging screen and some infrastructure integration features from the finalized spec.
   stack: [React, TypeScript, Spring Boot, Kubernetes, KubeVirt, Harbor]
   details:
     - heading: My role — Software virtual logging screen
