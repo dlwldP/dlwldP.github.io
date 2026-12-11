@@ -163,7 +163,7 @@
 }
 
 /* 모바일 홈: 상단바를 고정하고 가운데 제목 자리에 가로 스크롤 섹션 탭.
-   ☰(사이드바)는 라이트/다크 전환 버튼이 들어 있어 그대로 둔다. */
+   ☰(사이드바)는 그대로 둔다. (화면은 _config.yml theme_mode: light로 항상 밝게 고정) */
 @media (max-width: 991px) {
   #topbar-wrapper:has(.topnav--sections) {
     position: sticky;

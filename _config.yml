@@ -88,7 +88,7 @@ pageviews:
 #     light — Use the light color scheme
 #     dark — Use the dark color scheme
 #
-theme_mode: # [light | dark]
+theme_mode: light # 항상 밝은 화면 (기기 다크 모드와 무관, 전환 버튼 없음)
 
 # The CDN endpoint for media resources.
 # Notice that once it is assigned, the CDN url
