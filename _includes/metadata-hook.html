@@ -9,3 +9,9 @@
   rel="stylesheet"
   href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5.1.1/index.css"
 >
+<!-- 한국어(/) · 영어(/en/) 같은 내용의 두 언어 페이지 -->
+{% if page.layout == 'home' %}
+  <link rel="alternate" hreflang="ko" href="{{ '/' | absolute_url }}">
+  <link rel="alternate" hreflang="en" href="{{ '/en/' | absolute_url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}">
+{% endif %}

@@ -3,32 +3,32 @@ layout: default
 ---
 
 {% include lang.html %}
+{% include i18n.html %}
 
 <!-- ── Hero ───────────────────────────────────────────────── -->
 <section class="hero">
   <div class="hero__main">
-    <p class="hero__eyebrow">Jiye Lee · Backend · Cloud Infrastructure</p>
+    <p class="hero__eyebrow">{{ ui.hero_eyebrow }}</p>
     <h1 class="hero__title">
-      백엔드부터 배포·운영까지<br>다루는 개발자입니다
+      {{ ui.hero_title }}
     </h1>
     <p class="hero__desc">
-      API 설계와 데이터 처리, 컨테이너 인프라와 배포 권한 관리까지 —
-      서비스가 실제로 동작하는 전 과정을 직접 만들고 테스트로 검증한 프로젝트를 모았습니다.
+      {{ ui.hero_desc }}
     </p>
 
-    {% assign all_projects = site.data.projects | where: 'featured', true %}
+    {% assign all_projects = ld.projects | where: 'featured', true %}
     <ul class="hero__stats">
-      <li><a href="#projects"><strong>{{ all_projects.size }}</strong><span>프로젝트</span></a></li>
-      <li><a href="#domains"><strong>{{ site.data.domains.size }}</strong><span>업무 도메인</span></a></li>
-      <li><a href="#about"><strong>{{ site.data.career.size }}</strong><span>경력</span></a></li>
+      <li><a href="#projects"><strong>{{ all_projects.size }}</strong><span>{{ ui.stat_projects }}</span></a></li>
+      <li><a href="#domains"><strong>{{ ld.domains.size }}</strong><span>{{ ui.stat_domains }}</span></a></li>
+      <li><a href="#about"><strong>{{ ld.career.size }}</strong><span>{{ ui.stat_career }}</span></a></li>
     </ul>
 
     <div class="hero__actions">
       <a class="btn-primary-soft" href="#projects">
-        <i class="fas fa-diagram-project" aria-hidden="true"></i> 프로젝트 보기
+        <i class="fas fa-diagram-project" aria-hidden="true"></i> {{ ui.btn_projects }}
       </a>
-      <a class="btn-ghost" href="mailto:{{ site.social.email }}" aria-label="이메일">
-        <i class="fas fa-envelope" aria-hidden="true"></i><span class="btn__label">이메일</span>
+      <a class="btn-ghost" href="mailto:{{ site.social.email }}" aria-label="{{ ui.email }}">
+        <i class="fas fa-envelope" aria-hidden="true"></i><span class="btn__label">{{ ui.email }}</span>
       </a>
       <a class="btn-ghost" href="https://github.com/dlwldP" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
         <i class="fab fa-github" aria-hidden="true"></i><span class="btn__label">GitHub</span>
@@ -37,18 +37,18 @@ layout: default
   </div>
 
   {% comment %} 데스크톱 오른쪽 요약 카드 — 모두 데이터 파일에서 가져온다(모바일에서는 숨김, 내용은 아래 섹션에 그대로 있음) {% endcomment %}
-  {% assign now_job = site.data.career | last %}
-  {% assign hero_skills = site.data.skills | where: 'hero', true %}
-  {% assign top1 = site.data.projects | where: 'rank', 1 | first %}
-  <aside class="hero__card" aria-label="요약">
+  {% assign now_job = ld.career | last %}
+  {% assign hero_skills = ld.skills | where: 'hero', true %}
+  {% assign top1 = ld.projects | where: 'rank', 1 | first %}
+  <aside class="hero__card" aria-label="{{ ui.card_aria }}">
     <div class="hero__card-row">
-      <p class="hero__card-label">지금 하는 일</p>
+      <p class="hero__card-label">{{ ui.card_now }}</p>
       <p class="hero__card-value">{{ now_job.summary | default: now_job.items.last }}</p>
       <p class="hero__card-meta">{{ now_job.role }} · {{ now_job.period }}</p>
     </div>
     {% if hero_skills.size > 0 %}
       <div class="hero__card-row">
-        <p class="hero__card-label">주력 기술</p>
+        <p class="hero__card-label">{{ ui.card_skills }}</p>
         <ul class="hero__card-chips">
           {% for g in hero_skills %}{% for item in g.items limit: 4 %}<li>{{ item }}</li>{% endfor %}{% endfor %}
         </ul>
@@ -56,7 +56,7 @@ layout: default
     {% endif %}
     {% if top1 %}
       <a class="hero__card-row hero__card-link" href="#projects">
-        <p class="hero__card-label">대표 프로젝트 No.1</p>
+        <p class="hero__card-label">{{ ui.card_top }}</p>
         <p class="hero__card-value">{{ top1.name }}</p>
         <p class="hero__card-meta">{{ top1.subtitle }}</p>
       </a>
@@ -65,7 +65,7 @@ layout: default
 </section>
 
 <!-- ── Projects ───────────────────────────────────────────── -->
-{% assign featured = site.data.projects | where: 'featured', true %}
+{% assign featured = ld.projects | where: 'featured', true %}
 {% if featured.size > 0 %}
   {% assign personal_all = featured | where: 'type', 'personal' %}
   {% assign top = personal_all | where_exp: 'p', 'p.rank != nil' | sort: 'rank' %}
@@ -74,7 +74,7 @@ layout: default
 
   <section id="projects" class="section">
     <div class="section__head">
-      <h2 class="section__title">프로젝트</h2>
+      <h2 class="section__title">{{ ui.projects }}</h2>
     </div>
 
     {% if top.size > 0 %}
@@ -84,7 +84,7 @@ layout: default
       {% endcomment %}
       {% assign top_odd = top.size | modulo: 2 %}
       <h3 class="prj-group">
-        대표 프로젝트 <span class="prj-group__count">{{ top.size }}</span>
+        {{ ui.top_projects }} <span class="prj-group__count">{{ top.size }}</span>
       </h3>
       <div class="prj-grid prj-grid--top{% if top_odd == 1 %} prj-grid--lead{% endif %}">
         {% for project in top %}
@@ -100,27 +100,27 @@ layout: default
         부가 프로젝트: 처음엔 접힌 토글 하나. 접힌 상태에서도 분야별 개수가 보이고,
         펼치면 분야(_data/categories.yml 순서)마다 3열 작은 카드. 분야가 없거나 모르는 값이면 '기타'.
       {% endcomment %}
-      {% assign cat_ids = site.data.categories | map: 'id' %}
+      {% assign cat_ids = ld.categories | map: 'id' %}
       {% assign uncategorized = "" | split: "" %}
       {% for p in personal %}
         {% unless cat_ids contains p.category %}{% assign uncategorized = uncategorized | push: p %}{% endunless %}
       {% endfor %}
       <h3 class="prj-group">
-        부가 프로젝트 <span class="prj-group__count">{{ personal.size }}</span>
+        {{ ui.more_projects }} <span class="prj-group__count">{{ personal.size }}</span>
       </h3>
       <details class="prj-more">
         <summary class="prj-more__summary">
-          <span class="prj-more__label">분야별로 보기</span>
+          <span class="prj-more__label">{{ ui.by_area }}</span>
           <span class="prj-more__cats">
-            {% for cat in site.data.categories %}
+            {% for cat in ld.categories %}
               {% assign items = personal | where: 'category', cat.id %}
               {% if items.size > 0 %}<span class="prj-more__cat">{{ cat.name }} <b>{{ items.size }}</b></span>{% endif %}
             {% endfor %}
-            {% if uncategorized.size > 0 %}<span class="prj-more__cat">기타 <b>{{ uncategorized.size }}</b></span>{% endif %}
+            {% if uncategorized.size > 0 %}<span class="prj-more__cat">{{ ui.other }} <b>{{ uncategorized.size }}</b></span>{% endif %}
           </span>
         </summary>
         <div class="prj-more__body">
-          {% for cat in site.data.categories %}
+          {% for cat in ld.categories %}
             {% assign items = personal | where: 'category', cat.id %}
             {% if items.size > 0 %}
               <h4 class="prj-cat">{{ cat.name }} <span class="prj-group__count">{{ items.size }}</span></h4>
@@ -132,7 +132,7 @@ layout: default
             {% endif %}
           {% endfor %}
           {% if uncategorized.size > 0 %}
-            <h4 class="prj-cat">기타 <span class="prj-group__count">{{ uncategorized.size }}</span></h4>
+            <h4 class="prj-cat">{{ ui.other }} <span class="prj-group__count">{{ uncategorized.size }}</span></h4>
             <div class="prj-grid prj-grid--equal prj-grid--compact">
               {% for project in uncategorized %}
                 {% include project-card.html project=project %}
@@ -145,7 +145,7 @@ layout: default
 
     {% if team.size > 0 %}
       <h3 class="prj-group">
-        팀 프로젝트 <span class="prj-group__count">{{ team.size }}</span>
+        {{ ui.team_projects }} <span class="prj-group__count">{{ team.size }}</span>
       </h3>
       <div class="prj-grid prj-grid--equal">
         {% for project in team %}
@@ -157,13 +157,13 @@ layout: default
 {% endif %}
 
 <!-- ── Skills ─────────────────────────────────────────────── -->
-{% if site.data.skills %}
+{% if ld.skills %}
   <section id="skills" class="section">
     <div class="section__head">
-      <h2 class="section__title">기술 스택</h2>
+      <h2 class="section__title">{{ ui.skills }}</h2>
     </div>
     <div class="skills">
-      {% for skill in site.data.skills %}
+      {% for skill in ld.skills %}
         <div class="skills__group">
           <h3 class="skills__name">
             {% if skill.icon %}<i class="{{ skill.icon }}"></i>{% endif %}{{ skill.group }}
@@ -178,14 +178,14 @@ layout: default
 {% endif %}
 
 <!-- ── Domains ────────────────────────────────────────────── -->
-{% if site.data.domains %}
+{% if ld.domains %}
   <section id="domains" class="section">
     <div class="section__head">
-      <h2 class="section__title">업무 도메인</h2>
+      <h2 class="section__title">{{ ui.domains }}</h2>
     </div>
-    <p class="section__lead">경력과 프로젝트로 직접 다뤄 본 업종입니다.</p>
+    <p class="section__lead">{{ ui.domains_lead }}</p>
     <ul class="domains">
-      {% for d in site.data.domains %}
+      {% for d in ld.domains %}
         <li class="domains__item">
           <i class="{{ d.icon }}" aria-hidden="true"></i>
           <div>
@@ -201,13 +201,13 @@ layout: default
 <!-- ── About ──────────────────────────────────────────────── -->
 <section id="about" class="section">
   <div class="section__head">
-    <h2 class="section__title">정보</h2>
+    <h2 class="section__title">{{ ui.about }}</h2>
   </div>
   <div class="about">
     <div class="about__grid">
       <div class="about__career">
-        <h3 class="about__subtitle">경력</h3>
-        {% assign career_desc = site.data.career | reverse %}
+        <h3 class="about__subtitle">{{ ui.career }}</h3>
+        {% assign career_desc = ld.career | reverse %}
         {% for job in career_desc %}
           <div class="about__item">
             <p class="about__role">{{ job.role }} · {{ job.period }}</p>
@@ -217,19 +217,19 @@ layout: default
           </div>
         {% endfor %}
 
-        {% if site.data.education %}
-          <h3 class="about__subtitle about__subtitle--next">학력</h3>
+        {% if ld.education %}
+          <h3 class="about__subtitle about__subtitle--next">{{ ui.education }}</h3>
           <ul class="about__edu">
-            {% for e in site.data.education %}
+            {% for e in ld.education %}
               <li><strong>{{ e.school }}</strong> {{ e.major }} {{ e.degree }} · <span class="about__edu-period">{{ e.period }}</span></li>
             {% endfor %}
           </ul>
         {% endif %}
 
-        {% if site.data.certifications %}
-          <h3 class="about__subtitle about__subtitle--next">자격</h3>
+        {% if ld.certifications %}
+          <h3 class="about__subtitle about__subtitle--next">{{ ui.certifications }}</h3>
           <ul class="about__edu">
-            {% for c in site.data.certifications %}
+            {% for c in ld.certifications %}
               <li><strong>{{ c.name }}</strong> {{ c.grade }} · <span class="about__edu-period">{{ c.period }}</span></li>
             {% endfor %}
           </ul>
@@ -237,12 +237,12 @@ layout: default
       </div>
 
       <div class="about__contact">
-        <h3 class="about__subtitle">연락</h3>
+        <h3 class="about__subtitle">{{ ui.contact }}</h3>
         <ul class="contact-card">
           <li>
             <a href="mailto:{{ site.social.email }}">
               <i class="fas fa-envelope" aria-hidden="true"></i>
-              <span class="contact-card__name">이메일</span>
+              <span class="contact-card__name">{{ ui.email }}</span>
               <span class="contact-card__value">{{ site.social.email }}</span>
             </a>
           </li>
@@ -256,16 +256,16 @@ layout: default
           <li>
             <a href="https://velog.io/@jiye_1124/posts" target="_blank" rel="noopener noreferrer">
               <i class="fas fa-blog" aria-hidden="true"></i>
-              <span class="contact-card__name">기술 블로그</span>
+              <span class="contact-card__name">{{ ui.blog }}</span>
               <span class="contact-card__value">velog.io/@jiye_1124</span>
             </a>
           </li>
         </ul>
 
-        {% if site.data.writing %}
-          <h3 class="about__subtitle about__subtitle--next">기술 글</h3>
+        {% if ld.writing %}
+          <h3 class="about__subtitle about__subtitle--next">{{ ui.writing }}</h3>
           <ul class="contact-card contact-card--writing">
-            {% for w in site.data.writing %}
+            {% for w in ld.writing %}
               <li>
                 <a href="{{ w.url }}" target="_blank" rel="noopener noreferrer">
                   <i class="fas fa-pen-nib" aria-hidden="true"></i>

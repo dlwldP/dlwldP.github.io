@@ -1,0 +1,8 @@
+# English version of _data/categories.yml — keep the same ids and order.
+
+- id: cloud
+  name: Cloud · Infrastructure
+- id: ai
+  name: AI · Automation
+- id: mobile
+  name: Mobile

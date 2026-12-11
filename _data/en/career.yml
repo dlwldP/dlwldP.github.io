@@ -1,0 +1,22 @@
+# English version of _data/career.yml — oldest first (shown newest first). Keep the same entries as the Korean file.
+# No company, department or exact job title names.
+
+- role: Intern developer
+  period: Jul 2025 – Jan 2026
+  items:
+    - Developed assigned features of a government R&D project (medical platform)
+    - Implemented features on container infrastructure such as Kubernetes, KubeVirt, Harbor and Helm OCI
+    - Built a C# · ASP.NET Core web application as an internship training assignment
+
+- role: Financial solutions specialist
+  period: Feb – Mar 2026
+  items:
+    - Planned for the insurance domain and ran coverage analysis sessions
+    - Developed an LLM-based insurance coverage analysis prototype as in-house practice
+
+- role: ERP developer
+  period: Jul 2026 – Present
+  summary: CANIAS ERP development
+  items:
+    - Operated a VDI (virtual desktop infrastructure) environment
+    - Now developing on CANIAS ERP after a team transfer

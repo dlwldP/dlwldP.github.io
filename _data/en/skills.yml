@@ -1,0 +1,23 @@
+# English version of _data/skills.yml — keep the same groups and items as the Korean file.
+
+- group: Backend
+  hero: true
+  icon: fas fa-server
+  items: [Java, Spring Boot, C#, ASP.NET Core, Python]
+
+- group: Database
+  icon: fas fa-database
+  items: [MySQL, MSSQL, MariaDB, Oracle]
+
+- group: Cloud / Infra
+  hero: true
+  icon: fas fa-cloud
+  items: [Kubernetes, Docker, Harbor, VMware, AWS, Linux, GitHub Actions]
+
+- group: Frontend
+  icon: fas fa-code
+  items: [JavaScript, TypeScript, React]
+
+- group: Collaboration / Docs
+  icon: fas fa-users
+  items: [Git, Jira, Confluence, Notion]
