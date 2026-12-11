@@ -1,4 +1,5 @@
 <!-- The Footer — 테마 기본(Powered by …) 대신 연락처 중심 -->
+{% include i18n.html %}
 
 <footer aria-label="Site Info" class="site-footer">
   <p class="site-footer__copy">
@@ -7,7 +8,7 @@
   <ul class="site-footer__links">
     {% if site.social.email %}
       <li>
-        <a href="mailto:{{ site.social.email }}" aria-label="이메일" title="이메일">
+        <a href="mailto:{{ site.social.email }}" aria-label="{{ ui.email }}" title="{{ ui.email }}">
           <i class="fas fa-envelope" aria-hidden="true"></i>
         </a>
       </li>
@@ -18,7 +19,7 @@
       </a>
     </li>
     <li>
-      <a href="https://velog.io/@jiye_1124/posts" target="_blank" rel="noopener noreferrer" aria-label="기술 블로그 (velog)" title="기술 블로그 (velog)">
+      <a href="https://velog.io/@jiye_1124/posts" target="_blank" rel="noopener noreferrer" aria-label="{{ ui.blog_aria }}" title="{{ ui.blog_aria }}">
         <i class="fas fa-blog" aria-hidden="true"></i>
       </a>
     </li>

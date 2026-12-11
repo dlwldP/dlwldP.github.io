@@ -1,0 +1,84 @@
+# 화면 고정 문구(제목·버튼·라벨)의 한국어 / 영어. 내용 데이터는 _data/*.yml(한국어)과 _data/en/*.yml(영어)에 있습니다.
+# 두 언어에 같은 키를 유지해 주세요. 문구를 바꾸면 양쪽 모두 고칩니다.
+
+ko:
+  hero_eyebrow: Jiye Lee · Backend · Cloud Infrastructure
+  hero_title: 백엔드부터 배포·운영까지<br>다루는 개발자입니다
+  hero_desc: >-
+    API 설계와 데이터 처리, 컨테이너 인프라와 배포 권한 관리까지 —
+    서비스가 실제로 동작하는 전 과정을 직접 만들고 테스트로 검증한 프로젝트를 모았습니다.
+  stat_projects: 프로젝트
+  stat_domains: 업무 도메인
+  stat_career: 경력
+  btn_projects: 프로젝트 보기
+  email: 이메일
+  card_aria: 요약
+  card_now: 지금 하는 일
+  card_skills: 주력 기술
+  card_top: 대표 프로젝트 No.1
+  projects: 프로젝트
+  top_projects: 대표 프로젝트
+  more_projects: 부가 프로젝트
+  by_area: 분야별로 보기
+  other: 기타
+  team_projects: 팀 프로젝트
+  skills: 기술 스택
+  domains: 업무 도메인
+  domains_lead: 경력과 프로젝트로 직접 다뤄 본 업종입니다.
+  about: 정보
+  career: 경력
+  education: 학력
+  certifications: 자격
+  contact: 연락
+  blog: 기술 블로그
+  writing: 기술 글
+  details: 자세히 보기
+  live_suffix: (실제 서비스)
+  highlights: 핵심 포인트
+  metrics: 운영 지표
+  collecting: 수집 중
+  nav_aria: 섹션 바로가기
+  lang_aria: 언어 선택
+  blog_aria: 기술 블로그 (velog)
+  tagline: 백엔드 · 클라우드 인프라 개발자 포트폴리오
+
+en:
+  hero_eyebrow: Jiye Lee · Backend · Cloud Infrastructure
+  hero_title: Backend developer<br>from API to production
+  hero_desc: >-
+    From API design and data processing to container infrastructure and deployment permissions —
+    projects where I built the whole path a service takes to run in production, and verified it with tests.
+  stat_projects: Projects
+  stat_domains: Domains
+  stat_career: Roles
+  btn_projects: View projects
+  email: Email
+  card_aria: Summary
+  card_now: Currently
+  card_skills: Core skills
+  card_top: Featured project No.1
+  projects: Projects
+  top_projects: Featured projects
+  more_projects: More projects
+  by_area: Browse by area
+  other: Other
+  team_projects: Team projects
+  skills: Tech stack
+  domains: Domains
+  domains_lead: Industries I have worked in through my roles and projects.
+  about: About
+  career: Experience
+  education: Education
+  certifications: Certifications
+  contact: Contact
+  blog: Tech blog (Korean)
+  writing: Writing (Korean)
+  details: Details
+  live_suffix: (live service)
+  highlights: Key points
+  metrics: Usage metrics
+  collecting: Collecting
+  nav_aria: Sections
+  lang_aria: Language
+  blog_aria: Tech blog (velog, Korean)
+  tagline: Backend · Cloud Infrastructure Developer Portfolio

@@ -1,4 +1,5 @@
 <!-- The Top Bar — 데스크톱에서는 사이트 전체 내비게이션 역할을 합니다. -->
+{% include i18n.html %}
 
 <header id="topbar-wrapper" class="flex-shrink-0" aria-label="Top Bar">
   <div
@@ -13,18 +14,18 @@
     {% assign visible_tabs = site.tabs | where_exp: 'tab', 'tab.hidden != true' %}
     {% comment %} topnav--sections: 홈에서는 모바일에도 섹션 탭을 보여 준다(CSS 참고) {% endcomment %}
     <div class="topnav{% if page.layout == 'home' %} topnav--sections{% endif %}">
-      <a class="topnav__brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      <a class="topnav__brand" href="{% if page.lang == 'en' %}{{ en_url }}{% else %}{{ ko_url }}{% endif %}">{{ site.title }}</a>
 
       {% comment %}
         홈(한 페이지 포트폴리오)에서는 섹션 바로가기 — 현재 위치는 home.html의 스크롤 스크립트가 강조.
         탭이 없으면 '홈' 링크는 브랜드 링크와 중복이므로 탭 메뉴는 그리지 않습니다.
       {% endcomment %}
       {% if page.layout == 'home' %}
-        <nav class="topnav__menu" aria-label="섹션 바로가기">
-          <a href="#projects" class="topnav__link" data-section="projects">프로젝트</a>
-          <a href="#skills" class="topnav__link" data-section="skills">기술 스택</a>
-          <a href="#domains" class="topnav__link" data-section="domains">업무 도메인</a>
-          <a href="#about" class="topnav__link" data-section="about">정보</a>
+        <nav class="topnav__menu" aria-label="{{ ui.nav_aria }}">
+          <a href="#projects" class="topnav__link" data-section="projects">{{ ui.projects }}</a>
+          <a href="#skills" class="topnav__link" data-section="skills">{{ ui.skills }}</a>
+          <a href="#domains" class="topnav__link" data-section="domains">{{ ui.domains }}</a>
+          <a href="#about" class="topnav__link" data-section="about">{{ ui.about }}</a>
         </nav>
       {% elsif visible_tabs.size > 0 %}
         <nav class="topnav__menu" aria-label="Main Navigation">
@@ -47,6 +48,38 @@
         </nav>
       {% endif %}
     </div>
+
+    {% comment %}
+      언어 전환 — 라이트/다크 전환처럼 두 칸짜리 스위치. 홈(한국어 /, 영어 /en/)에서만 보인다.
+      같은 섹션 id를 쓰므로 전환할 때 현재 위치(#projects 등)를 그대로 넘긴다(아래 스크립트).
+    {% endcomment %}
+    {% if page.layout == 'home' %}
+      <div class="lang-switch" role="group" aria-label="{{ ui.lang_aria }}">
+        <a
+          href="{{ ko_url }}"
+          class="lang-switch__opt{% unless page.lang == 'en' %} is-active{% endunless %}"
+          hreflang="ko"
+          lang="ko"
+          title="한국어"
+          {% unless page.lang == 'en' %}aria-current="page"{% endunless %}
+        >KO</a>
+        <a
+          href="{{ en_url }}"
+          class="lang-switch__opt{% if page.lang == 'en' %} is-active{% endif %}"
+          hreflang="en"
+          lang="en"
+          title="English"
+          {% if page.lang == 'en' %}aria-current="page"{% endif %}
+        >EN</a>
+      </div>
+      <script>
+        document.querySelectorAll('.lang-switch__opt').forEach(function (a) {
+          a.addEventListener('click', function () {
+            if (location.hash) a.href = a.href.split('#')[0] + location.hash;
+          });
+        });
+      </script>
+    {% endif %}
 
     <div id="topbar-title">
       {% if page.layout == 'home' %}

@@ -215,6 +215,56 @@
   }
 }
 
+/* ── 언어 전환 (KO | EN) ───────────────────────────────────
+   라이트/다크 전환처럼 두 칸짜리 스위치. 상단바 오른쪽 끝, 데스크톱·모바일 모두.
+   선택된 칸 글자는 --main-bg라 라이트(흰 글자)·다크(어두운 글자) 모두 대비가 유지된다. */
+/* 상단바 배치는 테마(Bootstrap d-flex)에 기대지 않고 직접 — 스위치를 항상 오른쪽 끝에 */
+#topbar:has(.lang-switch) {
+  display: flex;
+  align-items: center;
+}
+
+.lang-switch {
+  margin-left: auto !important;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--main-border-color);
+  border-radius: 999px;
+  background-color: var(--main-bg);
+}
+
+.lang-switch__opt {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  color: var(--text-muted-color) !important;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.lang-switch__opt:hover {
+  color: var(--text-color) !important;
+  background-color: var(--sidebar-hover-bg);
+  text-decoration: none;
+}
+
+.lang-switch__opt.is-active {
+  color: var(--main-bg) !important;
+  background-color: var(--link-color);
+}
+
+@media (max-width: 991px) {
+  .lang-switch {
+    margin-right: 0.25rem;
+  }
+}
+
 /* ── Hero ───────────────────────────────────────────────── */
 
 .hero {
@@ -240,6 +290,11 @@
   letter-spacing: -0.03em;
   color: var(--heading-color);
   margin: 0 0 1.35rem;
+}
+
+/* 영어 제목은 단어가 길어 한 단계 작게 — 두 줄 안에 들어가도록 */
+html[lang='en'] .hero__title {
+  font-size: clamp(1.9rem, 4.4vw, 2.7rem);
 }
 
 .hero__desc {

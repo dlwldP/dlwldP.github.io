@@ -1,0 +1,14 @@
+{% comment %}
+  화면 언어 선택 — 영어 페이지(front matter에 lang: en)면 _data/en/의 내용과 영어 문구를,
+  아니면 _data/의 한국어 내용과 한국어 문구를 쓴다.
+  결과: ld(내용 데이터), ui(고정 문구), ko_url / en_url(언어 전환 링크)
+{% endcomment %}
+{% assign ko_url = '/' | relative_url %}
+{% assign en_url = '/en/' | relative_url %}
+{% if page.lang == 'en' %}
+  {% assign ld = site.data.en %}
+  {% assign ui = site.data.ui.en %}
+{% else %}
+  {% assign ld = site.data %}
+  {% assign ui = site.data.ui.ko %}
+{% endif %}

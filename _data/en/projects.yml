@@ -1,0 +1,415 @@
+# English version of _data/projects.yml (shown at /en/).
+# Keep the same projects, order, rank, type, category, featured, stack and links as the Korean file —
+# only the text fields (name, subtitle, period, summary, role, labels, details, metrics) are translated.
+# Detail headings follow: Problem → Features (team: My role) → Design → Troubleshooting → Results → Lessons → Limitations → Note
+
+- name: Which AI (which-ai)
+  rank: 3
+  subtitle: AI tools by use case (for everyone · for developers)
+  period: Oct – Nov 2026
+  type: personal
+  featured: true
+  summary: >-
+    A site that collects as many AI tools as possible for each task — images, video, translation and more —
+    and shows only whether they are free and how to use them. 115 tools for everyone and 178 for developers
+    (including open-source projects and open models), each checked against a sentence on its official page.
+  stack: [JavaScript, HTML/CSS, Node.js, GitHub Actions, GitHub Pages]
+  links:
+    - label: Open service
+      icon: fas fa-arrow-up-right-from-square
+      live: true
+      url: https://dlwldp.github.io/which-ai/
+    - label: GitHub
+      icon: fab fa-github
+      url: https://github.com/dlwldP/which-ai
+    - label: Dev log (velog, Korean)
+      icon: fas fa-blog
+      url: https://velog.io/@jiye_1124/AI-%EB%AD%90-%EC%8D%A8-3%ED%8E%B8-%EC%A0%90%EC%88%98%EB%A5%BC-%EB%B2%84%EB%A6%AC%EA%B3%A0-%EC%B6%94%EC%B2%9C%EC%9D%84-%EB%B2%84%EB%A6%AC%EA%B3%A0-AI-294%EA%B0%9C%EB%A5%BC-%EB%AA%A8%EC%9C%BC%EA%B8%B0%EA%B9%8C%EC%A7%80
+  details:
+    - heading: Problem
+      items:
+        - There are countless AI tools, but most people only know GPT or Claude — it is hard to see in one place which tools exist for images, video, voice or translation and whether they are free
+        - Started as a scored top 2–3 recommender, then reworked (Nov 2026) into a broad, per-use-case catalog with short cards
+    - heading: Features
+      items:
+        - Five areas for everyone (writing & research / meeting notes & translation / images & slides / video, voice & music / AI assistants & websites), with card lists and search by name or use
+        - Each card shows a one-line description, a "good for" line, pricing (free / free + paid / paid / check pricing), how to use it (web, app, self-install) and the date it was checked
+        - Developer edition in five stages, grouped as company services 37 · open-source projects 119 · open models 22
+    - heading: Design — Trustworthy data
+      items:
+        - An AI drafts each entry from the official page, and a script matches the quoted evidence sentence character by character against the saved page text — only entries that pass are published
+        - Pricing is decided only from official sentences; unknown prices show "check pricing", and entries older than 90 days show "needs re-check"
+        - Licenses are checked from the repository's license file for open source and from the license line of the model card for open models
+    - heading: Design — Rules and privacy
+      items:
+        - No LLM calls on the site; sorting uses fixed rules only (by name / free first, unknown prices last), and the page states this is not a ranking
+        - No sign-up; only cookie-free anonymous analytics (GoatCounter), and tool logos are drawn as text instead of being loaded from third-party servers
+    - heading: Results
+      items:
+        - Deploys to GitHub Pages only after 78 tests on Node's built-in test runner and the data checks pass
+        - Every Monday, an automated check of data freshness and links is gathered into a single Issue, along with a 7-day summary (new tools, price changes, broken links)
+        - Registered with Google Search Console and published a sitemap for search visibility
+    - heading: Results — User feedback
+      items:
+        - The first user review asked "Is there no reason why you recommend it?" — so on 2026-11-09 every card (294 at the time) got a "good for" line (e.g. Opus Clip → "when turning a long YouTube video into Shorts or Reels")
+        - Named it "good for" rather than "why we recommend it", describing only the situation ("fits when…") instead of implying "this tool is better", so it does not read as a ranking
+        - Ranking words (the Korean for "most", "best", "top" and "No.1") are blocked by the data validation script
+    - heading: Limitations
+      items:
+        - Prices and policies are as of the check date and may have changed, so the weekly check revisits them
+        - Tools whose official pages block automated reading have no evidence, so they are left out
+
+- name: Awscal
+  rank: 2
+  subtitle: AWS cost estimator for beginners
+  period: Oct – Nov 2026
+  type: personal
+  featured: true
+  summary: >-
+    Pick "what you want to build" and it compares 2–3 AWS setups with their estimated monthly cost;
+    if you already know the services, add them yourself and get a total. A static site that works without
+    an AWS account or API key, with pricing data refreshed automatically every week.
+  stack: [JavaScript, HTML/CSS, Python, GitHub Actions, GitHub Pages]
+  links:
+    - label: Open service
+      icon: fas fa-arrow-up-right-from-square
+      live: true
+      url: https://dlwldp.github.io/Awscal/
+    - label: GitHub
+      icon: fab fa-github
+      url: https://github.com/dlwldP/Awscal
+    - label: Dev log (velog, Korean)
+      icon: fas fa-blog
+      url: https://velog.io/@jiye_1124/AWS-%EC%96%BC%EB%A7%88%EC%95%BC-3%ED%8E%B8-%EC%88%AB%EC%9E%90%EB%A5%BC-%EA%B2%80%EC%A6%9D%ED%95%98%EA%B3%A0-%ED%99%94%EB%A9%B4%EC%9D%84-%EB%B9%84%EC%9A%B0%EA%B3%A0-%ED%94%BC%EB%93%9C%EB%B0%B1-%ED%95%98%EB%82%98%EB%A5%BC-%EA%B8%B0%EB%8A%A5%EC%9C%BC%EB%A1%9C
+  metrics:
+    source: GoatCounter
+    note: Data being collected · update coming
+    items:
+      - label: Active users
+      - label: Search traffic
+      - label: Page views
+  details:
+    - heading: Features
+      items:
+        - Setup recommendation — 6 templates (static website, backend web app, WordPress, serverless API, single dev server, AI chatbot) × 3 size presets × 6 regions; shows one recommended setup prominently, explained with a cost breakdown and an architecture diagram
+        - Per-item cost with a "why does this cost money?" explanation, warnings for hidden costs (public IPv4, NAT Gateway, data transfer, Multi-AZ) and an option to subtract the always-free tier
+        - Manual calculator — add 17 services such as EC2, RDS, S3, Lambda, ECS Fargate and Bedrock, including usage hours and Multi-AZ options, and get a total
+        - Share link and summary copy, step-by-step "build this setup" guides, a "guess the cost" quiz, 9 easy-to-miss costs and a weekly price change log
+    - heading: Design — Pricing data pipeline
+      items:
+        - Streams the public CSVs of the AWS Price List Bulk API and extracts only the needed SKUs (no authentication, standard library only)
+        - GitHub Actions re-collects prices every Monday, commits and redeploys; if an item is missing or a unit price is ambiguous, the run fails and the previous prices are kept
+        - Each refresh records which unit prices changed since last week and shows them as the price change log
+    - heading: Design — Calculation engine · deployment
+      items:
+        - Calculation engine separated from the DOM and unit-tested with Node's built-in test runner; data-driven so a new template is added by editing JSON only
+        - Plain HTML/CSS/JS with no build step, deployed to GitHub Pages with no server or running cost
+        - Generates a landing page per template and a sitemap at deploy time for search visibility, and measures traffic sources with cookie-free analytics (GoatCounter)
+    - heading: Results
+      items:
+        - Deploys only after Node tests (calculation engine, screen definitions, content) and Python unittest (price collection script) pass
+        - Automatically generates a checklist to cross-check 78 template × preset × setup combinations in the MVP regions (Seoul, N. Virginia) against the official AWS Pricing Calculator (±10% target)
+        - Compared 2 cases with the official calculator so far, both within ±10% (Seoul, personal size — single EC2 dev server 0.07%, backend web app EC2 + RDS 1.9%)
+
+- name: KubeLens
+  rank: 1
+  subtitle: Kubernetes troubleshooting agent you can ask in plain language
+  period: Oct 2026
+  type: personal
+  featured: true
+  summary: >-
+    Ask "why did this pod die?" and it queries the cluster read-only, then shows likely root causes and next
+    steps, each backed by the actual query results. Write access is blocked in both RBAC and code, and an
+    evaluation harness automatically diagnoses and scores 6 failure scenarios (the real LLM evaluation has not been run yet).
+  highlights:
+    - value: 2 layers
+      label: Write access blocked
+    - value: "6"
+      label: Failure scenarios scored
+    - value: "8"
+      label: Allowlisted tools
+  stack: [Python, LangGraph, FastAPI, React, TypeScript, kind]
+  links:
+    - label: GitHub
+      icon: fab fa-github
+      url: https://github.com/dlwldP/KubeLens
+  details:
+    - heading: Design — Read-only by construction
+      items:
+        - Blocked twice — RBAC (no write, secret or exec permissions) and code (a ReadOnlyKube client exposing only get/list, plus an allowlist of 8 tools)
+        - Tests use the AST to check that the source contains no write API calls, shell execution or secret access, preventing regressions
+        - Tokens, passwords, JWTs and AWS keys found in logs and events are masked before reaching the LLM (verified with randomized property tests); the kubeconfig itself is never sent to the LLM
+    - heading: Design — Evidence-based answers
+      items:
+        - Every tool call gets an ID, and every root-cause candidate must cite at least one real call ID — otherwise it is regenerated once, and marked as failed if it still has none
+        - Cost ceiling per question — at most 8 tool calls, a 200-line log tail and output truncated at 4,000 characters
+    - heading: Results — Evaluation harness
+      items:
+        - Built a harness that reproduces 6 failures (S1–S6), such as CrashLoopBackOff, ImagePullBackOff and OOMKilled, on a kind cluster and diagnoses and scores them automatically
+        - Scores whether the top root-cause candidate contains all expected keywords, and also checks for evidence-validation failures or leaked secrets
+        - The real LLM evaluation is a manual GitHub Actions run because of cost (about $1 per run) and has not been run yet
+    - heading: Lessons
+      items:
+        - Limiting the agent to an allowlist of 8 tools sets both a safety boundary and a cost ceiling
+        - Requiring the LLM to cite evidence structurally filters out unsupported conclusions (to be measured once the evaluation runs)
+
+- name: Subhelp
+  subtitle: Subscription manager for iOS
+  period: Oct 2026
+  type: personal
+  category: mobile
+  featured: true
+  summary: >-
+    An iOS app that gathers scattered subscription payments in one place and tells you in advance when and how much
+    will be charged. Every feature works with on-device storage and no login; optionally, Sign in with Apple
+    backs up and syncs data to Supabase.
+  stack: [Swift, SwiftUI, SwiftData, WidgetKit, Swift Charts, Supabase]
+  links:
+    - label: GitHub
+      icon: fab fa-github
+      url: https://github.com/dlwldP/Subhelp
+  details:
+    - heading: Features
+      items:
+        - Add, list and view subscriptions, D-day badges, payment reminders (same day / 1, 3 or 7 days before) and free-trial reminders
+        - Home and lock screen widgets, spending donut chart by category, payment calendar and a list of the most expensive subscriptions
+        - Backup and sync to Supabase with Sign in with Apple; without login, every feature still works with on-device storage
+    - heading: Design
+      items:
+        - "@Query plus a separate domain layer instead of MVVM — lists use @Query in the view, while billing date and amount calculations live in pure structs that can be unit-tested"
+        - Amounts are calculated with Decimal to avoid floating-point errors, and the next billing date and monthly equivalent are computed each time instead of stored, so data cannot drift
+        - Sync merges changes from multiple devices with last-write-wins and deletion tombstones (deleted_at), storing modification times at the server's millisecond precision
+    - heading: Troubleshooting
+      items:
+        - Fixed end-of-month billing dates drifting (1/31 → 2/28 → 3/28) by recalculating from "first billing date + nth period"
+        - Schedules only the next 2 reminders per subscription to stay under the 64 local notification limit, and reschedules all on any change
+        - Shares data between the app and widgets through SwiftData in an App Group container, refreshing widgets with WidgetCenter on change
+
+- name: RFP Match
+  subtitle: Automated gap analysis of RFP requirements vs. product specs
+  period: Sep 2026
+  type: personal
+  category: ai
+  featured: true
+  summary: >-
+    Collects public-sector tender notices through an Open API and checks RFP requirements against security
+    appliance specs, producing a gap analysis table of met · partially met · not met · cannot confirm.
+    It turns the manual line-by-line comparison of each notice against the product catalog into code.
+  stack: [Java 17, Spring Boot, Spring Data JPA, React, TypeScript, MySQL]
+  links:
+    - label: GitHub
+      icon: fab fa-github
+      url: https://github.com/dlwldP/rfp-match
+  details:
+    - heading: Features
+      items:
+        - Periodically polls the tender notice Open API by keyword (intrusion prevention, firewall, DDoS, etc.) and caches the results
+        - Requirement entry per notice and CRUD for the company's product specs
+        - Gap analysis table that compares requirements with specs and summarizes the fulfillment rate and the number of unmet mandatory items
+    - heading: Design — Matching rules
+      items:
+        - The core is self-designed domain rules rather than the API integration — comparison rules are separated by requirement type, such as throughput and certification level
+        - When no matching product spec exists, the item is marked "cannot confirm" instead of "not met", surfacing what a person needs to check
+        - Notices are cached by a scheduler instead of fetched live, so the screen keeps working from the last collection even if the external API is down
+        - API endpoints and keys are never stored in the repository and are injected only through environment variables
+    - heading: Note
+      items:
+        - A personal learning project; all agency and product names in the code are fictional
+
+- name: Multi-cloud Quote Automation
+  subtitle: Comparing AWS · Azure · GCP pricing APIs
+  period: Sep 2026
+  type: personal
+  category: cloud
+  featured: true
+  summary: >-
+    Enter a workload spec (vCPU, memory, storage, region, OS) and it calls the three providers' public pricing APIs
+    to calculate and compare the monthly cost per vendor. Quotes are saved for reuse and can be exported as a PDF
+    quote for proposals.
+  stack: [Java 17, Spring Boot, Spring Data JPA, React, TypeScript, MySQL, Docker]
+  links:
+    - label: GitHub
+      icon: fab fa-github
+      url: https://github.com/dlwldP/sales
+  details:
+    - heading: Features
+      items:
+        - Calculates AWS, Azure and GCP monthly cost for the same spec and compares them side by side
+        - Saves quote history with filters by region, vendor and period, and exports quotes as PDF
+        - A scheduler collects and caches each vendor's prices daily
+    - heading: Design
+      items:
+        - The request path never calls the pricing APIs directly; a scheduler collects prices and the cache is served — keeping responses fast and the service running on the last cache if an external API fails
+        - Sync is split by vendor × region × OS, so one vendor failing does not invalidate the rest of the cache
+        - Matches the cheapest SKU that meets or exceeds the requested spec; if none matches, it returns the reason instead of failing the quote
+    - heading: Limitations
+      items:
+        - The Azure pricing API does not provide vCPU or memory, so specs are inferred by parsing SKU names (series with irregular ratios are excluded from matching)
+        - Storage unit prices use an approximate standard SSD price per vendor from configuration
+
+- name: stock-monitor
+  rank: 4
+  subtitle: Watchlist alerts and portfolio dashboard on a brokerage Open API
+  period: Aug 2026
+  type: personal
+  featured: true
+  summary: >-
+    A backend-focused project that integrates the Toss Securities Open API to provide watchlist alerts and a portfolio
+    dashboard in one service. Verified with a real brokerage account, and designed so every feature also works
+    with mock prices when no API key is set.
+  stack: [Java 21, Spring Boot, Spring Data JPA, React, TypeScript, H2/MySQL]
+  links:
+    - label: GitHub
+      icon: fab fa-github
+      url: https://github.com/dlwldP/stock-monitor
+  details:
+    - heading: Features
+      items:
+        - Dashboard showing watchlist prices and P&L, holdings and portfolio history on one screen (daily candlestick chart rendered in custom SVG)
+        - Alert rules for 6 conditions, including target price, change rate, volume spike and 52-week high/low, sent via Discord, email or in-app
+        - A 60-second scheduler evaluates alert conditions, plus a daily digest email summarizing the portfolio
+    - heading: Design
+      items:
+        - A TossApiClient interface separates mock and real API implementations, so every feature works with random-walk prices when no key is set
+        - Separate repeat modes — EDGE (default) alerts once when a condition starts to hold, REPEAT alerts again after each cooldown — preventing alert floods around a target price
+        - Prices are fetched once per symbol regardless of how many rules use it; failed sends are retried once, but configuration errors are not retried
+        - Retention policy — alert logs are deleted after 90 days and portfolio snapshots are thinned to one per day after 30 days, about 35,000 rows a year down to about 365
+    - heading: Troubleshooting
+      items:
+        - Verified undocumented API response structures by calling them directly, and pinned the mappings with regression tests so schema changes do not break silently
+        - Handled edge cases from the real API, such as gzip-compressed error responses and candle timestamps that shift with time zones (parsed as strings)
+    - heading: Lessons
+      items:
+        - Hands-on experience with authentication, error handling and rate limits of an external financial API, verified against a real account
+        - Applied the rule of never committing secrets (keys, account numbers) to the repository and injecting them only through environment variables
+    - heading: Limitations
+      items:
+        - The real response of the Toss Order API could not be confirmed, so the open-order mapping is an assumption — if it fails against the real API, only that card shows an error
+        - Multi-user support and login are not implemented
+
+- name: Deploy-gate
+  subtitle: Claims-based approval gate for infrastructure deployments
+  period: Jul – Aug 2026
+  type: personal
+  category: cloud
+  featured: true
+  summary: >-
+    An authorization service called by the CI/CD pipeline right before deployment to decide whether the requester may
+    deploy that infrastructure stack. It answers "may this stack be deployed?", which repository write access alone
+    cannot express, with deterministic rules that match claims against policies.
+  stack: [Spring Boot, Spring Security, JPA, SQLite, React, AWS CDK, GitHub Actions]
+  links:
+    - label: GitHub
+      icon: fab fa-github
+      url: https://github.com/dlwldP/Deploy-gate
+  details:
+    - heading: Problem
+      items:
+        - Separates infrastructure deployment permission from repository write access, which used to be treated as the same thing
+        - Test stacks deploy immediately while production stacks need approval — a different approval step per stack
+        - Deployment approvals and rejections left no record, so nothing could be traced afterwards; solved with an audit log
+    - heading: Design
+      items:
+        - Approval levels (none / 1 person / 2 people) are polymorphic subclasses of an abstract ApprovalPolicy, and policies are pure functions that only decide
+        - Approvers are not a separate concept but modeled as "holders of the approve claim for that stack"
+        - The number of approvals required is snapshotted when a request is created, so a policy change does not affect requests in progress
+    - heading: Design — Security
+      items:
+        - The identity behind an approval or rejection comes only from the token, never from the request body, preventing impersonation
+        - CI service tokens cannot vote on approvals, so even a leaked pipeline secret cannot approve its own deployment
+        - Four-eyes principle — requesters cannot approve their own requests; tokens are stored only as SHA-256 hashes
+        - GitHub OIDC token verification — the actor and commit signed by GitHub prevent requests under someone else's name or approval of a different commit
+        - Approval lifetime — approvals are bound to a commit, expire and are single-use, and concurrent requests cannot collide
+    - heading: Limitations
+      items:
+        - Not deployed yet — verified locally and in CI; the pending-approval list and token issuance APIs are the next step
+
+- name: Insurance Claim Appeal Demo
+  subtitle: LLM-generated grounds for appealing a denied claim
+  period: Feb 2026
+  type: personal
+  category: ai
+  featured: true
+  summary: >-
+    An AI prototype that takes an uploaded insurance claim denial letter and generates the chances of a successful
+    appeal and the counterarguments, grounded in the policy terms. I handled the whole process alone, from defining
+    the problem to planning and development.
+  stack: [Next.js, TypeScript, Tailwind CSS, Claude API]
+  links:
+    - label: GitHub
+      icon: fab fa-github
+      url: https://github.com/dlwldP/banksalad
+  details:
+    - heading: Problem
+      items:
+        - Focused on how most customers give up on appealing a denied claim because policy terms are so complex
+        - Automates three steps from a single denial letter — reading back into the policy terms → finding grounds for appeal → writing the message
+    - heading: Features
+      items:
+        - Drag-and-drop PDF upload and automatic analysis of the denial letter
+        - Insurer, diagnosis, claim amount and denial reason shown as cards
+        - Predicts the appeal success rate from the policy logic and extracts the key counterarguments
+        - Writes the appeal letter automatically, with a copy button
+    - heading: Design
+      items:
+        - Sends the PDF to the model as base64 without OCR, so the full policy text is used in the analysis
+        - Forces structured JSON output with the system prompt so the frontend can parse it directly
+        - The API key is handled only in server routes and never exposed to the browser
+    - heading: Limitations
+      items:
+        - A demonstration prototype, not legally valid appeal material
+        - A loss-adjustment report combined with medical records is left as future work
+
+- name: BangCheck
+  subtitle: Rental contract checklist service
+  period: Mar – May 2026
+  role: Backend
+  type: team
+  featured: true
+  summary: >-
+    A web service for managing checklist items before signing a rental contract and recording and sharing the condition
+    of a room. As one of four backend developers, I handled authentication/authorization and deployment infrastructure.
+  stack: [Spring Boot, Spring Security, JPA, MySQL, AWS EC2]
+  links:
+    - label: Open service
+      icon: fas fa-arrow-up-right-from-square
+      live: true
+      url: https://bangcheck.site
+  details:
+    - heading: My role — Authentication / authorization
+      items:
+        - Implemented Naver and Google OAuth2 social login (designed the Spring Security authentication flow)
+        - JWT issuance, validation and refresh
+    - heading: My role — Infrastructure / deployment
+      items:
+        - Provisioned AWS EC2 and assigned a fixed Elastic IP
+        - Connected the domain's DNS A record and applied the OAuth2 redirect URIs to production
+        - Managed per-environment settings with separate profiles (local / prod)
+    - heading: Lessons
+      items:
+        - Went through the whole path from designing an OAuth2 + JWT authentication flow to deploying it
+        - Proposed and applied team conventions such as the branching strategy and PR rules
+
+- name: Government R&D Project
+  subtitle: Features for a medical platform
+  period: Jul 2025 – Jan 2026
+  role: Intern developer · assigned features
+  type: team
+  featured: true
+  summary: >-
+    On a medical platform run as a government R&D project, I implemented the software virtual logging screen and some
+    infrastructure integration features from the finalized specification.
+  stack: [React, TypeScript, Spring Boot, Kubernetes, KubeVirt, Harbor]
+  details:
+    - heading: My role — Software virtual logging screen
+      items:
+        - Queried VM and container logs with the Kubernetes Java Client and visualized them in real time on the frontend
+        - Managed selection state with Recoil and parsed and rendered both JSON and plain-text logs
+    - heading: My role — Other features
+      items:
+        - APIs and tables listing cluster nodes and Kubernetes servers
+        - Automatic package inspection integrating the Harbor registry with a Helm OCI repository
+    - heading: Lessons
+      items:
+        - Learned the KubeVirt GPU passthrough architecture and Kubernetes extended resources
+        - Picked up an unfamiliar tech stack in a short time and applied it to production work

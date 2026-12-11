@@ -17,7 +17,7 @@
       <div class="prj__links">
         {% for link in project.links %}
           {% if link.live %}
-            <a class="prj__live" href="{{ link.url }}" target="_blank" rel="noopener noreferrer" title="{{ link.label }}" aria-label="{{ link.label }} (실제 서비스)">
+            <a class="prj__live" href="{{ link.url }}" target="_blank" rel="noopener noreferrer" title="{{ link.label }}" aria-label="{{ link.label }} {{ ui.live_suffix }}">
               <span class="prj__live-dot" aria-hidden="true"></span>Live
             </a>
           {% elsif link.icon %}
@@ -45,7 +45,7 @@
   {% if project.highlights %}
     <div class="prj__metrics prj__metrics--highlights">
       <div class="prj__metrics-head">
-        <span class="prj__metrics-title"><i class="fas fa-bullseye" aria-hidden="true"></i>핵심 포인트</span>
+        <span class="prj__metrics-title"><i class="fas fa-bullseye" aria-hidden="true"></i>{{ ui.highlights }}</span>
       </div>
       <ul class="prj__metrics-list">
         {% for item in project.highlights %}
@@ -64,7 +64,7 @@
     {% assign filled = m.items | where_exp: 'i', 'i.value' %}
     <div class="prj__metrics{% if filled.size == 0 %} prj__metrics--pending{% endif %}">
       <div class="prj__metrics-head">
-        <span class="prj__metrics-title"><i class="fas fa-chart-simple" aria-hidden="true"></i>운영 지표</span>
+        <span class="prj__metrics-title"><i class="fas fa-chart-simple" aria-hidden="true"></i>{{ ui.metrics }}</span>
         {% if m.source %}<span class="prj__metrics-source">{{ m.source }}</span>{% endif %}
       </div>
       <ul class="prj__metrics-list">
@@ -73,7 +73,7 @@
             {% if item.value %}
               <span class="prj__metrics-value">{{ item.value }}</span>
             {% else %}
-              <span class="prj__metrics-value prj__metrics-value--empty">수집 중</span>
+              <span class="prj__metrics-value prj__metrics-value--empty">{{ ui.collecting }}</span>
             {% endif %}
             <span class="prj__metrics-label">{{ item.label }}</span>
           </li>
@@ -92,7 +92,7 @@
   {% unless include.compact %}
     {% if project.details %}
       <details class="prj__details">
-        <summary>자세히 보기</summary>
+        <summary>{{ ui.details }}</summary>
         <div class="prj__details-body">
           {% for section in project.details %}
             {% assign hparts = section.heading | split: ' — ' %}

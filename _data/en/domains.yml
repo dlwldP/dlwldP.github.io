@@ -1,0 +1,29 @@
+# English version of _data/domains.yml — keep the same entries and icons.
+
+- name: Healthcare
+  icon: fas fa-notes-medical
+  basis: [Government R&D medical platform (internship)]
+
+- name: Finance · Insurance
+  icon: fas fa-shield-heart
+  basis: [Financial solutions specialist (role), Insurance Claim Appeal Demo]
+
+- name: Securities
+  icon: fas fa-chart-line
+  basis: [stock-monitor]
+
+- name: Public procurement
+  icon: fas fa-landmark
+  basis: [RFP Match]
+
+- name: ERP · Internal infrastructure
+  icon: fas fa-industry
+  basis: [CANIAS ERP development · VDI operations (current role)]
+
+- name: Cloud cost
+  icon: fas fa-cloud
+  basis: [Awscal, Multi-cloud Quote Automation]
+
+- name: Real estate · Housing
+  icon: fas fa-house
+  basis: [BangCheck]
