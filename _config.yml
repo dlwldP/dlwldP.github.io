@@ -102,7 +102,7 @@ avatar:
 
 # The URL of the site-wide social preview image used in SEO `og:image` meta tag.
 # It can be overridden by a customized `page.image` in front matter.
-social_preview_image: /assets/img/og-image.png # 링크 공유 미리보기 이미지
+social_preview_image: /assets/img/og-image-ko.png # 링크 공유 미리보기 이미지
 
 # boolean type, the global switch for TOC in posts.
 toc: true
