@@ -129,10 +129,9 @@
   type: personal
   featured: true
   summary: >-
-    "왜 이 파드가 죽었어?"라고 물으면 클러스터를 read-only로 조회해, 실제 조회 결과를
-    근거로 붙인 원인 후보와 다음 조치 제안을 보여주는 진단 도구입니다. 쓰기 권한을
-    RBAC와 코드 양쪽에서 차단하고, 장애 시나리오 6종을 자동으로 진단·채점하는 평가 하네스를
-    갖췄습니다(실제 LLM 평가는 아직 실행 전).
+    "왜 이 파드가 죽었어?"라고 물으면 클러스터를 read-only로 조회해, 조회 결과를 근거로
+    원인 후보와 다음 조치를 보여주는 진단 도구입니다. 쓰기 권한은 RBAC와 코드에서 이중 차단하고,
+    장애 6종 자동 채점 하네스를 갖췄습니다(실제 LLM 평가는 아직 실행 전).
   highlights:
     - value: 2중
       label: 쓰기 권한 차단
@@ -261,7 +260,7 @@
 
 - name: stock-monitor
   rank: 4
-  subtitle: 증권사 Open API 연동 관심종목 알림 · 자산 대시보드
+  subtitle: 관심종목 알림 · 자산 대시보드
   period: 2026.08
   type: personal
   featured: true
