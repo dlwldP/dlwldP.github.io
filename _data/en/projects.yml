@@ -274,7 +274,7 @@
         - Multi-user support and login are not implemented
 
 - name: Deploy-gate
-  subtitle: Claims-based infra deployment approval gate
+  subtitle: Claims-based deploy approval gate
   period: Jul – Aug 2026
   type: personal
   category: cloud

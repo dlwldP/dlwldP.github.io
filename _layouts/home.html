@@ -282,11 +282,12 @@ layout: default
 </section>
 
 <script>
-  /* 인쇄·PDF 저장 시 접힌 토글(연도·월, 자세히 보기)을 모두 펼쳤다가 끝나면 되돌린다 */
+  /* 인쇄·PDF 저장 시 대표 프로젝트의 자세히 보기와 부가 프로젝트 목록만 펼쳤다가 끝나면 되돌린다.
+     부가 · 팀 프로젝트의 자세히 보기는 접힌 채(요약만) 인쇄해 PDF 길이를 절반 가까이 줄인다. */
   (function () {
     var opened = [];
     window.addEventListener('beforeprint', function () {
-      document.querySelectorAll('details:not([open])').forEach(function (d) {
+      document.querySelectorAll('.prj--top details.prj__details:not([open]), details.prj-more:not([open])').forEach(function (d) {
         d.open = true;
         opened.push(d);
       });

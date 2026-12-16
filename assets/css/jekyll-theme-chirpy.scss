@@ -1600,6 +1600,49 @@ html[lang='en'] .hero__title {
   color: var(--link-color);
 }
 
+/* ── 404 (assets/404.html) — 한국어 · 영어 안내와 두 홈 버튼 ── */
+.notfound {
+  padding: 4.5rem 0 5rem;
+}
+
+.notfound__code {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--link-color);
+  margin: 0 0 1rem;
+}
+
+.notfound__title {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--heading-color);
+  margin: 0 0 0.6rem;
+  word-break: keep-all;
+}
+
+.notfound__title--en {
+  margin-top: 2rem;
+  font-size: clamp(1.3rem, 3vw, 1.6rem);
+}
+
+.notfound__desc {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--text-muted-color);
+  margin: 0;
+  word-break: keep-all;
+}
+
+.notfound__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+}
+
 /* ── 하단(footer) ───────────────────────────────────────── */
 
 .site-footer {
@@ -1857,10 +1900,25 @@ summary:focus-visible {
   }
 
   /* 아이콘 버튼은 종이에서 누를 수 없으니 이름과 주소를 글자로 */
+  /* 링크 주소(특히 velog)는 끊을 곳 없이 아주 길어 제목 칸을 한 글자 폭으로 밀어낸다 —
+     인쇄에서는 링크를 제목 아래 전체 폭으로 내리고 주소 중간에서도 줄을 바꾼다 */
+  .prj__head {
+    grid-template-areas:
+      'titles period'
+      'links links';
+    grid-template-rows: auto auto;
+  }
+
   .prj__links {
     display: block;
-    justify-self: end;
-    text-align: right;
+    justify-self: stretch;
+    text-align: left;
+    margin-top: 0.4rem;
+  }
+
+  .prj__links a {
+    overflow-wrap: anywhere;
+    word-break: break-all;
   }
 
   .prj__links a,
